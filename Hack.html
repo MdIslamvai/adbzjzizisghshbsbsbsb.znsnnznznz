@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>1WINEXBET | Live Signal Panel</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  body {
+    background: #04060b;
+    color: #ffffff;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 14px;
+    overflow-x: hidden;
+  }
+
+  .signal-container {
+    width: 100%;
+    max-width: 390px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .top-meta {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #94a3b8;
+    background: rgba(15, 23, 42, 0.75);
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    padding: 8px 12px;
+    border-radius: 12px;
+  }
+
+  .live-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #4ade80;
+    font-weight: 800;
+  }
+
+  .live-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #22c55e;
+    box-shadow: 0 0 10px #22c55e;
+  }
+
+  .game-selector {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  .g-tab {
+    background: #0b1120;
+    border: 1px solid #1e293b;
+    color: #cbd5e1;
+    padding: 8px 10px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .g-tab.active {
+    background: rgba(2, 132, 199, 0.22);
+    border-color: #38bdf8;
+    color: #ffffff;
+    box-shadow: 0 0 14px rgba(56, 189, 248, 0.25);
+  }
+
+  /* Glowing Circular Ring matching uploaded image */
+  .glow-ring-wrapper {
+    position: relative;
+    width: 256px;
+    height: 256px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 6px 0;
+  }
+
+  .outer-aura {
+    position: absolute;
+    inset: -14px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(29, 78, 216, 0.35) 55%, rgba(14, 165, 233, 0.12) 72%, transparent 82%);
+    filter: blur(8px);
+    animation: auraPulse 3.2s ease-in-out infinite;
+  }
+
+  @keyframes auraPulse {
+    0%, 100% { transform: scale(0.98); opacity: 0.85; }
+    50% { transform: scale(1.04); opacity: 1; }
+  }
+
+  .ring-arc {
+    position: relative;
+    width: 240px;
+    height: 240px;
+    border-radius: 50%;
+    padding: 10px;
+    background: conic-gradient(
+      from 120deg,
+      #1d4ed8 0deg,
+      #2563eb 110deg,
+      #06b6d4 175deg,
+      #7c3aed 245deg,
+      #1e40af 315deg,
+      #1d4ed8 360deg
+    );
+    box-shadow:
+      0 0 28px rgba(37, 99, 235, 0.65),
+      0 0 56px rgba(6, 182, 212, 0.28),
+      inset 0 0 18px rgba(0, 0, 0, 0.85);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .ring-inner-core {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: radial-gradient(circle at 50% 45%, #111b33 0%, #05070d 62%, #020306 100%);
+    box-shadow: inset 0 0 24px rgba(37, 99, 235, 0.45);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .signal-value-big {
+    font-size: 46px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    color: #ffffff;
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 2px 18px rgba(255, 255, 255, 0.22);
+  }
+
+  .signal-sub-label {
+    margin-top: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #7dd3fc;
+    letter-spacing: 0.6px;
+  }
+
+  /* Telegram Button matching uploaded image */
+  .telegram-btn {
+    width: 100%;
+    max-width: 280px;
+    height: 46px;
+    border: none;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #0b5a8a 0%, #1677b3 50%, #0b5a8a 100%);
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(14, 165, 233, 0.35);
+    position: relative;
+    overflow: hidden;
+    text-decoration: none;
+  }
+
+  .telegram-btn::before,
+  .telegram-btn::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    width: 28px;
+    height: 14px;
+    background: #1496e8;
+    opacity: 0.85;
+  }
+  .telegram-btn::before { left: 0; border-top-right-radius: 14px; }
+  .telegram-btn::after { right: 0; border-top-left-radius: 14px; }
+
+  .tg-icon-circle {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #ffffff;
+    color: #0e6ba8;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 900;
+    z-index: 1;
+  }
+
+  .telegram-btn span { z-index: 1; }
+
+  .signal-log-bar {
+    width: 100%;
+    text-align: center;
+    font-size: 11.5px;
+    color: #94a3b8;
+  }
+</style>
+</head>
+<body>
+  <div class="signal-container">
+    <div class="top-meta">
+      <span>1WINEXBET SIGNAL</span>
+      <span class="live-pill"><span class="live-dot"></span>FIREBASE LIVE</span>
+    </div>
+
+    <div class="game-selector">
+      <button type="button" class="g-tab active" data-game="crash" onclick="selectSignalGame('crash', this)">✈️ Crash</button>
+      <button type="button" class="g-tab" data-game="crash_point" onclick="selectSignalGame('crash_point', this)">🛩️ Crash Point</button>
+      <button type="button" class="g-tab" data-game="apple_of_fortune" onclick="selectSignalGame('apple_of_fortune', this)">🍎 Apple Fortune</button>
+      <button type="button" class="g-tab" data-game="gems_mines" onclick="selectSignalGame('gems_mines', this)">💎 Gems &amp; Mines</button>
+    </div>
+
+    <div class="glow-ring-wrapper">
+      <div class="outer-aura"></div>
+      <div class="ring-arc">
+        <div class="ring-inner-core">
+          <div class="signal-value-big" id="signalBigValue">15.59</div>
+          <div class="signal-sub-label" id="signalGameName">CRASH SIGNAL</div>
+        </div>
+      </div>
+    </div>
+
+    <a href="https://t.me/" target="_blank" rel="noopener noreferrer" class="telegram-btn" id="telegramLinkBtn">
+      <span class="tg-icon-circle">➤</span>
+      <span>Telegram</span>
+    </a>
+
+    <div class="signal-log-bar" id="signalUpdatedInfo">সর্বশেষ আপডেট: অপেক্ষমাণ...</div>
+  </div>
+
+<script>
+  const FIREBASE_DB_URL = "https://fackxbetw8-default-rtdb.asia-southeast1.firebasedatabase.app";
+  let currentGameId = "crash";
+  let allSignalsData = {};
+
+  const GAME_TITLES = {
+    crash: "CRASH SIGNAL",
+    crash_point: "CRASH POINT SIGNAL",
+    apple_of_fortune: "APPLE FORTUNE SIGNAL",
+    gems_mines: "GEMS & MINES SIGNAL"
+  };
+
+  function selectSignalGame(gameId, btnEl) {
+    currentGameId = gameId;
+    document.querySelectorAll(".g-tab").forEach(b => b.classList.remove("active"));
+    if (btnEl) btnEl.classList.add("active");
+    document.getElementById("signalGameName").textContent = GAME_TITLES[gameId] || "LIVE SIGNAL";
+    renderSignalValue();
+  }
+
+  function renderSignalValue() {
+    const entry = allSignalsData[currentGameId];
+    const valEl = document.getElementById("signalBigValue");
+    const infoEl = document.getElementById("signalUpdatedInfo");
+
+    if (entry && entry.value !== undefined && entry.value !== "") {
+      valEl.textContent = String(entry.value).replace(/x$/i, "");
+      infoEl.textContent = `সর্বশেষ সিগন্যাল (${currentGameId}): ${entry.value} • ${entry.updatedAt || "Live"}`;
+    } else {
+      valEl.textContent = "15.59";
+      infoEl.textContent = "ডিফল্ট লাইভ ডিসপ্লে • অ্যাডমিন থেকে নতুন সিগন্যাল পাঠান";
+    }
+  }
+
+  async function pullFirebaseSignals() {
+    try {
+      const res = await fetch(`${FIREBASE_DB_URL}/signals.json`);
+      if (res.ok) {
+        const data = await res.json();
+        if (data && typeof data === "object") {
+          allSignalsData = data;
+          renderSignalValue();
+        }
+      }
+      const cfgRes = await fetch(`${FIREBASE_DB_URL}/config/telegramUrl.json`);
+      if (cfgRes.ok) {
+        const tgUrl = await cfgRes.json();
+        if (typeof tgUrl === "string" && tgUrl.trim().startsWith("http")) {
+          document.getElementById("telegramLinkBtn").href = tgUrl.trim();
+        }
+      }
+    } catch (_) {}
+  }
+
+  pullFirebaseSignals();
+  setInterval(pullFirebaseSignals, 1800);
+</script>
+</body>
+</html>

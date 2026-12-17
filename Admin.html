@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1WINEXBET | Admin &amp; Signal Control Panel</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  body {
+    background: #0b1120;
+    color: #e2e8f0;
+    padding: 16px;
+    min-height: 100vh;
+  }
+
+  .admin-wrap {
+    max-width: 920px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .admin-header {
+    background: linear-gradient(90deg, #1e293b, #0f172a);
+    border: 1px solid #334155;
+    border-radius: 14px;
+    padding: 14px 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .admin-title {
+    font-size: 18px;
+    font-weight: 900;
+    color: #fde047;
+  }
+
+  .db-badge {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #4ade80;
+    background: rgba(22, 163, 74, 0.16);
+    border: 1px solid rgba(74, 222, 128, 0.35);
+    padding: 5px 10px;
+    border-radius: 20px;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 14px;
+  }
+
+  .box {
+    background: #111827;
+    border: 1px solid #1f2937;
+    border-radius: 14px;
+    padding: 16px;
+  }
+
+  .box h3 {
+    font-size: 15px;
+    color: #38bdf8;
+    margin-bottom: 12px;
+  }
+
+  label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: #cbd5e1;
+    margin-bottom: 5px;
+  }
+
+  input, select {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid #334155;
+    background: #0f172a;
+    color: #ffffff;
+    font-size: 13.5px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    outline: none;
+  }
+
+  .btn {
+    width: 100%;
+    padding: 10px 14px;
+    border: none;
+    border-radius: 10px;
+    font-size: 13.5px;
+    font-weight: 800;
+    cursor: pointer;
+    color: #ffffff;
+    background: linear-gradient(90deg, #2563eb, #1d4ed8);
+  }
+
+  .btn.green {
+    background: linear-gradient(90deg, #16a34a, #15803d);
+  }
+
+  .btn.red {
+    background: linear-gradient(90deg, #dc2626, #b91c1c);
+    padding: 6px 10px;
+    font-size: 11.5px;
+    width: auto;
+  }
+
+  .btn.approve {
+    background: #16a34a;
+    padding: 6px 10px;
+    font-size: 11.5px;
+    width: auto;
+  }
+
+  .list-item {
+    background: #0f172a;
+    border: 1px solid #1e293b;
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 12px;
+  }
+
+  .status-pill {
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 10.5px;
+    font-weight: 800;
+  }
+
+  .st-pending { background: #78350f; color: #fde68a; }
+  .st-approved { background: #14532d; color: #86efac; }
+  .st-rejected { background: #7f1d1d; color: #fca5a5; }
+
+  .toast-msg {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #1d4ed8;
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-size: 12.5px;
+    font-weight: 800;
+    display: none;
+    z-index: 999;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+  }
+</style>
+</head>
+<body>
+  <div class="admin-wrap">
+    <div class="admin-header">
+      <div class="admin-title">⚡ 1WINEXBET ADMIN &amp; SIGNAL PANEL</div>
+      <div class="db-badge" id="dbStatusBadge">Connected: fackxbetw8-default-rtdb</div>
+    </div>
+
+    <div class="grid-2">
+      <!-- LIVE SIGNAL PUBLISHER -->
+      <div class="box">
+        <h3>📡 লাইভ সিগন্যাল পাঠান (Signal Panel + User Panel)</h3>
+        <label>গেম নির্বাচন করুন</label>
+        <select id="sigGameSelect">
+          <option value="crash">Crash (Aviator)</option>
+          <option value="crash_point">Crash Point</option>
+          <option value="apple_of_fortune">Apple Of Fortune</option>
+          <option value="gems_mines">Gems &amp; Mines</option>
+        </select>
+
+        <label>সিগন্যাল ভ্যালু লিখুন (যেমন: 15.59 বা SAFE #2 বা GEM #7)</label>
+        <input type="text" id="sigValueInput" value="15.59" placeholder="15.59">
+
+        <button type="button" class="btn green" onclick="publishSignal()">🚀 লাইভ সিগন্যাল আপডেট করুন</button>
+
+        <div style="margin-top:14px;">
+          <label>Signal Panel Telegram Link</label>
+          <div style="display:flex;gap:8px;">
+            <input type="url" id="tgUrlInput" placeholder="https://t.me/yourchannel" style="margin-bottom:0;">
+            <button type="button" class="btn" style="width:auto;white-space:nowrap;" onclick="saveTelegramLink()">সেভ</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- USER BALANCE MANAGER -->
+      <div class="box">
+        <h3>💰 ইউজার ব্যালেন্স কন্ট্রোল</h3>
+        <label>ইউজার নির্বাচন করুন</label>
+        <select id="userSelect"></select>
+
+        <label>নতুন ব্যালেন্স (BDT / ৳) লিখুন</label>
+        <input type="number" id="newBalanceInput" step="0.01" min="0" placeholder="500.00">
+
+        <button type="button" class="btn" onclick="updateUserBalanceAdmin()">💳 ব্যালেন্স আপডেট করুন</button>
+
+        <div style="margin-top:14px;">
+          <label>লাইভ ইউজার তালিকা</label>
+          <div id="usersListBox"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DEPOSIT & WITHDRAW APPROVAL QUEUE -->
+    <div class="box">
+      <h3>🧾 ডিপোজিট ও উত্তোলন রিকোয়েস্ট (Approve / Reject)</h3>
+      <div id="txQueueBox"></div>
+    </div>
+  </div>
+
+  <div class="toast-msg" id="adminToast"></div>
+
+<script>
+  const FIREBASE_DB_URL = "https://fackxbetw8-default-rtdb.asia-southeast1.firebasedatabase.app";
+  let usersCache = {};
+  let txCache = {};
+
+  function notify(msg) {
+    const el = document.getElementById("adminToast");
+    el.textContent = msg;
+    el.style.display = "block";
+    clearTimeout(window._admToastTimer);
+    window._admToastTimer = setTimeout(() => { el.style.display = "none"; }, 2400);
+  }
+
+  async function publishSignal() {
+    const gameId = document.getElementById("sigGameSelect").value;
+    const val = document.getElementById("sigValueInput").value.trim();
+    if (!val) return notify("সিগন্যাল ভ্যালু দিন");
+
+    const payload = {
+      value: val,
+      updatedAt: new Date().toLocaleTimeString("bn-BD"),
+      ts: Date.now()
+    };
+
+    try {
+      await fetch(`${FIREBASE_DB_URL}/signals/${encodeURIComponent(gameId)}.json`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      notify(`সিগন্যাল পাঠানো হয়েছে: ${gameId} -> ${val}`);
+    } catch (_) {
+      notify("Firebase সংযোগে সমস্যা হয়েছে");
+    }
+  }
+
+  async function saveTelegramLink() {
+    const url = document.getElementById("tgUrlInput").value.trim();
+    if (!url.startsWith("http")) return notify("সঠিক Telegram লিংক দিন");
+    try {
+      await fetch(`${FIREBASE_DB_URL}/config/telegramUrl.json`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(url)
+      });
+      notify("Telegram লিংক আপডেট হয়েছে");
+    } catch (_) {
+      notify("লিংক সেভ করা যায়নি");
+    }
+  }
+
+  async function updateUserBalanceAdmin() {
+    const uid = document.getElementById("userSelect").value;
+    const newBal = parseFloat(document.getElementById("newBalanceInput").value);
+    if (!uid || Number.isNaN(newBal) || newBal < 0) return notify("সঠিক ইউজার ও ব্যালেন্স দিন");
+
+    const current = usersCache[uid] || { id: uid, name: "User_" + uid, status: "active", vipLevel: "VIP2" };
+    current.balance = Number(newBal.toFixed(2));
+    current.updatedAt = Date.now();
+
+    try {
+      await fetch(`${FIREBASE_DB_URL}/users/${encodeURIComponent(uid)}.json`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(current)
+      });
+      notify(`${current.name} এর ব্যালেন্স ৳${current.balance.toFixed(2)} করা হয়েছে`);
+      loadAdminData();
+    } catch (_) {
+      notify("ব্যালেন্স আপডেট ব্যর্থ হয়েছে");
+    }
+  }
+
+  async function setTxStatus(txId, newStatus) {
+    const tx = txCache[txId];
+    if (!tx) return;
+    tx.status = newStatus;
+
+    try {
+      await fetch(`${FIREBASE_DB_URL}/transactions/${encodeURIComponent(txId)}.json`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(tx)
+      });
+
+      if (newStatus === "approved" && tx.type === "deposit" && tx.userId) {
+        const u = usersCache[tx.userId];
+        if (u) {
+          u.balance = Number((Number(u.balance || 0) + Number(tx.amount || 0)).toFixed(2));
+          await fetch(`${FIREBASE_DB_URL}/users/${encodeURIComponent(tx.userId)}.json`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(u)
+          });
+        }
+      } else if (newStatus === "rejected" && tx.type === "withdraw" && tx.userId) {
+        const u = usersCache[tx.userId];
+        if (u) {
+          u.balance = Number((Number(u.balance || 0) + Number(tx.amount || 0)).toFixed(2));
+          await fetch(`${FIREBASE_DB_URL}/users/${encodeURIComponent(tx.userId)}.json`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(u)
+          });
+        }
+      }
+
+      notify(`রিকোয়েস্ট ${newStatus} করা হয়েছে`);
+      loadAdminData();
+    } catch (_) {
+      notify("স্ট্যাটাস আপডেট ব্যর্থ হয়েছে");
+    }
+  }
+
+  function renderAdminUI() {
+    const sel = document.getElementById("userSelect");
+    const prevSelected = sel.value;
+    const uList = Object.values(usersCache || {});
+
+    sel.innerHTML = uList.length
+      ? uList.map(u => `<option value="${u.id}">${u.name || "User"} (ID: ${u.id}) — ৳${Number(u.balance || 0).toFixed(2)}</option>`).join("")
+      : `<option value="">কোনো ইউজার পাওয়া যায়নি</option>`;
+    if (prevSelected && usersCache[prevSelected]) sel.value = prevSelected;
+
+    document.getElementById("usersListBox").innerHTML = uList.length
+      ? uList.map(u => `
+          <div class="list-item">
+            <div><b>${u.name || "User"}</b> (ID: ${u.id})<br><small style="color:#94a3b8;">${u.phone || ""} • ${u.email || ""}</small></div>
+            <b style="color:#fde047;">৳${Number(u.balance || 0).toFixed(2)}</b>
+          </div>
+        `).join("")
+      : `<div style="font-size:12px;color:#94a3b8;">এখনো কোনো ইউজার সিংক হয়নি।</div>`;
+
+    const tList = Object.values(txCache || {}).sort((a, b) => (b.id || "").localeCompare(a.id || ""));
+    document.getElementById("txQueueBox").innerHTML = tList.length
+      ? tList.map(t => {
+          const stClass = t.status === "approved" ? "st-approved" : (t.status === "rejected" ? "st-rejected" : "st-pending");
+          const stText = t.status === "approved" ? "Approved" : (t.status === "rejected" ? "Rejected" : "Pending");
+          return `
+            <div class="list-item">
+              <div>
+                <b>${(t.type || "").toUpperCase()}</b> • ৳${Number(t.amount || 0).toFixed(2)} (${t.method || ""})<br>
+                <small style="color:#94a3b8;">User: ${t.userName || t.userId} | Acc: ${t.account || ""} | ${t.time || ""}</small>
+              </div>
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                <span class="status-pill ${stClass}">${stText}</span>
+                ${t.status === "pending" ? `
+                  <button type="button" class="btn approve" onclick="setTxStatus('${t.id}', 'approved')">Approve</button>
+                  <button type="button" class="btn red" onclick="setTxStatus('${t.id}', 'rejected')">Reject</button>
+                ` : ""}
+              </div>
+            </div>
+          `;
+        }).join("")
+      : `<div style="font-size:12px;color:#94a3b8;">কোনো ডিপোজিট বা উত্তোলন রিকোয়েস্ট নেই।</div>`;
+  }
+
+  async function loadAdminData() {
+    try {
+      const [uRes, tRes, tgRes] = await Promise.all([
+        fetch(`${FIREBASE_DB_URL}/users.json`),
+        fetch(`${FIREBASE_DB_URL}/transactions.json`),
+        fetch(`${FIREBASE_DB_URL}/config/telegramUrl.json`)
+      ]);
+      if (uRes.ok) {
+        const uData = await uRes.json();
+        usersCache = (uData && typeof uData === "object") ? uData : {};
+      }
+      if (tRes.ok) {
+        const tData = await tRes.json();
+        txCache = (tData && typeof tData === "object") ? tData : {};
+      }
+      if (tgRes.ok) {
+        const tgUrl = await tgRes.json();
+        if (typeof tgUrl === "string" && !document.getElementById("tgUrlInput").value) {
+          document.getElementById("tgUrlInput").value = tgUrl;
+        }
+      }
+      renderAdminUI();
+    } catch (_) {}
+  }
+
+  loadAdminData();
+  setInterval(loadAdminData, 3000);
+</script>
+</body>
+</html>
